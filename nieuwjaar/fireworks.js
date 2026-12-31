@@ -5,6 +5,7 @@
 let fireworks = [],
 w = 700,
 h = 500,
+maxFireworks = 10,
 particleCount = 300;
 
 function fireworksSetup() {
@@ -33,13 +34,18 @@ function mousePressed() {                      // Create a new Firework object a
 }
 
 function generateFireworks() {
-    let num = random(10)
+    let num = random(maxFireworks)
     let framerate = frameRate()
     console.log(fireworks.length, framerate)
     if (framerate < 20) {
         setTimeout(generateFireworks,10000)
-        particleCount /= 2
-        console.log(`framerate ${framerate} too low, setting particleCount to ${particleCount}`)
+        if (maxFireworks == 10) {
+            maxFireworks = 5
+            console.log(`framerate ${framerate} too low, setting maxFireworks to ${maxFireworks}`)
+        } else {
+            particleCount /= 2
+            console.log(`framerate ${framerate} too low, setting particleCount to ${particleCount}`)
+        }
         return
     }
     for (let i = 0; i < num; i++) {
@@ -47,5 +53,5 @@ function generateFireworks() {
         let firework = new Firework(x,h, particleCount)
         fireworks.push(firework)
     }
-    setTimeout(generateFireworks,random(100,2000))
+    setTimeout(generateFireworks,random(500,2000))
 }
